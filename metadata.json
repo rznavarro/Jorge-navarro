@@ -1,0 +1,5 @@
+{
+  "name": "Jorge OS — El Ingeniero",
+  "description": "Tutor privado de Ingeniería Civil con IA, biblioteca de fórmulas y consola Python.",
+  "requestFramePermissions": ["camera"]
+}
