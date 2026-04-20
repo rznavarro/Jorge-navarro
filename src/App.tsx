@@ -211,19 +211,27 @@ export default function App() {
             </div>
           </div>
           
-          <nav className="flex gap-8 border-t border-border pt-4">
+          <nav className="flex gap-10 border-t border-border pt-5">
             {['RESOLVER', 'FÓRMULAS', 'PYTHON', 'CONCEPTOS'].map((tab, idx) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`font-mono text-[10px] uppercase tracking-[0.2em] pb-2 transition-all relative flex flex-col items-center ${
+                className={`font-mono text-[11px] uppercase tracking-[0.35em] pb-3 transition-all relative flex flex-col items-start group ${
                   activeTab === tab ? 'text-accent' : 'text-text-muted hover:text-text-secondary'
                 }`}
               >
-                <span>{tab}</span>
-                <span className="text-[7px] opacity-40 tracking-normal mt-0.5">(ALT + {idx + 1})</span>
+                <div className="flex items-center gap-3">
+                  <span className="text-[8px] opacity-30 font-mono tracking-normal">0{idx + 1}</span>
+                  <span className={activeTab === tab ? 'font-medium' : ''}>{tab}</span>
+                </div>
+                <span className="text-[7px] opacity-0 group-hover:opacity-40 tracking-[0.1em] mt-1 transition-opacity absolute -bottom-1 left-7">
+                  ALT + {idx + 1}
+                </span>
                 {activeTab === tab && (
-                  <motion.div layoutId="activeTab" className="absolute bottom-0 left-0 right-0 h-[1px] bg-accent" />
+                  <motion.div 
+                    layoutId="activeTab" 
+                    className="absolute bottom-0 left-0 right-0 h-[1px] bg-accent shadow-[0_0_8px_rgba(74,144,217,0.5)]" 
+                  />
                 )}
               </button>
             ))}
